@@ -16,3 +16,21 @@
 /TranslateActionLib/x64/Debug
 /VirtualButtonDefines/x64/Debug
 /XMapLib_Modules/x64/Debug
+
+# Visual Studio user settings and build junk
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.pdb
+*.opendb
+*.VC.db
+*.VC.opendb
+*.ncb
+*.sdf
+*.opensdf
+*.aps
+*.ipch
+*.wsuo
