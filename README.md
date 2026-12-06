@@ -1,30 +1,33 @@
-xmaplib_keyboard
-Free controller button to action mapping library.
+# xmaplib_keyboard
 
-**Check The Wiki!**
+A C++20 library that maps game controller buttons to actions, such as keyboard keys.
 
+## What it does
 
-This is free and unencumbered software released into the public domain.
+- `XMapLib_Keyboard/` holds the library headers: a translator that takes the currently pressed button codes and returns what actions to start, repeat, or stop (`KeyboardTranslator.h`, `ControllerButtonToActionMap.h`), mapping builders, stick direction and polar helpers, and an overtaking filter (`KeyboardOvertakingFilter.h`).
+- Uses C++20 concepts and ranges. Input is plain integer button codes, so it is not tied to one controller API.
+- `TestKeyboard/` has the native unit tests. `XMapLib_Utils/` has helpers for sending input, timing, and logging.
+- Uses [DelayManagerProj](https://github.com/calebtt/DelayManagerProj) as a git submodule for timing.
+- The core was later split out as a CMake library in [StreamToActionTranslator](https://github.com/calebtt/StreamToActionTranslator). See also [XMapLib](https://github.com/calebtt/XMapLib).
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+There is more documentation on the project's wiki.
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+## Tech stack
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+C++20, Visual Studio solution (latest C++ standard).
 
-For more information, please refer to <https://unlicense.org>
+## Build
+
+```bash
+git clone --recurse-submodules https://github.com/calebtt/xmaplib_keyboard.git
+```
+
+Open `XMapLib_Keyboard.sln` in Visual Studio 2022 and build the library and the `TestKeyboard` project.
+
+## License
+
+Unlicense (public domain), see [LICENSE](LICENSE).
+
+## Status
+
+Working library, tests included. Windows and Visual Studio oriented.
